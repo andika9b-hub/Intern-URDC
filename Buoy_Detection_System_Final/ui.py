@@ -4,6 +4,10 @@ Seluruh keputusan thruster ada di ControlCore (control_core.py) - modul ini hany
 menampilkan status dan meneruskan aksi operator (ARM/DISARM/AUTO/MANUAL/E-STOP).
 """
 from __future__ import annotations
+from pathlib import Path
+from PySide6.QtCore import QUrl
+from PySide6.QtWebEngineWidgets import QWebEngineView
+from PySide6.QtWebEngineCore import QWebEngineSettings
 
 import html
 import time
@@ -326,6 +330,11 @@ class MainWindow(QMainWindow):
         self.nav_info = QLabel("", objectName="smallInfo")
         self.nav_info.setWordWrap(True)
         nv.addWidget(self.nav_info)
+        self.map_view = QWebEngineView()
+        self.map_view.settings().setAttribute(QWebEngineSettings.WebAttribute.LocalContentCanAccessRemoteUrls, True)
+        self.map_view.setMinimumHeight(220)
+        self.map_view.load(QUrl.fromLocalFile(str(Path(__file__).resolve().parent / "map_leaflet.html")))
+        nv.addWidget(self.map_view)
         v.addWidget(nav)
 
         # Thruster
