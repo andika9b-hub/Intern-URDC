@@ -60,7 +60,7 @@ MAX_PREVIEW_HEIGHT = 900
 #   "/dev/ttyACM0"         -> Linux (USB) ; "/dev/ttyUSB0" untuk adaptor USB-serial
 #   "udpin:0.0.0.0:14550"  -> Pixhawk pakai modul WiFi telemetry (ESP8266/ESP32)
 #   "udpin:0.0.0.0:14551"  -> lewat MAVProxy di mini PC (lihat README)
-MAVLINK_CONNECTION = "auto"
+MAVLINK_CONNECTION = "COM17"
 MAVLINK_BAUD = 115200
 # Program tampil sebagai "ground station" dengan sysid 255 (sama seperti QGC).
 MAVLINK_SOURCE_SYSTEM = 255
